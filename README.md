@@ -2,55 +2,52 @@
 
 # SubTools AIO
 
-**Good stories deserve better subtitles.**
+### Good stories deserve better subtitles.
 
-Subtitle and media tools for the space between words, sound, and picture.
+Free subtitle, audio, and video tools.<br>
+Built for the browser. Designed to keep your files on your device.
 
-[**subtoolsaio.com**](https://subtoolsaio.com/)
+**[subtoolsaio.com ↗](https://subtoolsaio.com/)**
 
 </div>
 
----
+<br>
 
-## A little less friction between words and pictures
+```srt
+1
+00:00:00,000 --> 00:00:03,000
+The right words at the right moment.
+```
 
-A subtitle that arrives half a second late can ruin a perfectly good punchline. A file in the wrong format can turn a five-minute job into an evening of troubleshooting. And sometimes, all you want to do is fix a typo without opening a full video editing suite.
+A subtitle is a small thing until it goes wrong. A late line spoils a joke. A broken character changes a sentence. An unreadable caption leaves someone out of the story.
 
-SubTools AIO is being built for those moments: a collection of free, browser-based tools for working with subtitles, audio, and video. One place to get the technical details right and get back to the story.
+SubTools AIO is a collection of browser-based tools being built to take care of those details, without making the job any bigger than it needs to be.
 
-## What's taking shape
+## The toolbox
 
-| Subtitles | Audio & Video | Language & AI |
-| :--- | :--- | :--- |
-| Subtitle Converter | Subtitle Tracks | Auto Subtitles |
-| Subtitle Synchronizer | Subtitle OCR | Subtitle Translator |
-| Subtitle Editor | Video Captions | Voice & Dubbing |
-| Audit & Repair | Audio & Video Tools | |
+**01 / Subtitles**  
+Convert formats, fix timing and drift, edit individual cues, and find problems hiding in a subtitle file.
 
-These are the workflows in development. Availability will depend on testing, browser compatibility, and the capabilities of each tool.
+**02 / Audio & video**  
+Extract subtitle tracks, recover text from image-based subtitles, burn captions into video, and work with audio and video files.
 
-## A few things we care about
+**03 / Language & voice**  
+Turn speech into subtitles, translate dialogue, and explore local speech synthesis and dubbing.
 
-**Your files belong to you.** The tools are designed to process files on your device, without uploading them to our servers. Even the more demanding AI workflows are intended to run locally.
+*These workflows are in development. Availability depends on testing and browser capabilities.*
 
-**Small jobs should stay small.** Converting a subtitle or fixing its timing shouldn't require an account, a software installation, or a trip through five different screens.
+## Local by design
 
-**The details matter.** A timestamp, a line break, a speaker label — tiny details that make a surprisingly big difference. We want the tools to respect them, and to tell you when a format or operation can't preserve them.
-
-**Free doesn't have to mean careless.** Clear limitations, thoughtful interfaces, and honest explanations belong in free tools, too.
-
-## About this repository
-
-This is the official GitHub profile repository for SubTools AIO. It introduces the project and its approach to subtitle and media processing. It is not a distribution of the website's source code.
-
-The project draws on the wider open-source software ecosystem. Attribution and applicable third-party license information will accompany the components that are actually distributed.
+The goal is straightforward: open a tool, work with your file, and take the result with you. No account, no file uploads, no cloud processing. Even AI features are being developed to run on your own device, with clear limits when a task demands more memory or processing power.
 
 ---
 
 <div align="center">
 
-*Spend less time fixing subtitles. More time with the stories they tell.*
+**Less time fixing subtitles. More time telling stories.**
 
-[**SubTools AIO**](https://subtoolsaio.com/)
+[SubTools AIO](https://subtoolsaio.com/) · Official GitHub profile
+
+<sub>Project information, not a source-code distribution.</sub>
 
 </div>
