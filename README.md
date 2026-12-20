@@ -37,9 +37,9 @@ The project brings together twelve specialized workflows, from simple format con
 
 | Tool | What it's designed to do |
 | :--- | :--- |
-| 🔄 **Subtitle Converter** | Convert entire batches between subtitle formats, produce multiple output formats in one run, handle character encoding, and flag information that cannot be preserved during conversion. |
+| 🔄 **Subtitle Converter** | Convert entire batches between subtitle formats, produce multiple output formats in one run, handle character encoding, and flag information that cannot be preserved during conversion. Speaker-aware conversion is planned to preserve character labels wherever the destination format allows. |
 | ⏱️ **Subtitle Synchronizer** | Fix subtitles that arrive too early or late, correct gradual timing drift, adjust frame-rate timing, and align subtitles using reference files or multiple timing points. |
-| ✏️ **Pro Subtitle Editor** | Work directly with dialogue, cues, and timestamps using an interactive timeline, media previews, waveform tools, ASS styling, karaoke, and bilingual editing workflows. |
+| ✏️ **Pro Subtitle Editor** | Work directly with dialogue, cues, and timestamps using an interactive timeline, media previews, waveform tools, ASS styling, karaoke, and bilingual editing workflows. Dedicated merge and split workflows help combine subtitle files or divide them into smaller parts. Character labeling and speaker management are in development. |
 | 🩹 **Subtitle Checker & Fixer** | Find broken timestamps, overlapping or duplicate cues, excessive reading speeds, and formatting problems. Review findings and apply appropriate repairs individually or in batches. |
 | 🗂️ **Auto Subtitle Renamer** *(in development)* | Match external subtitles to their corresponding videos across folders, seasons, and inconsistent naming conventions. The design includes batch renaming, language suffixes, conflict review, missing-subtitle detection, and safeguards for original files. |
 
@@ -50,18 +50,18 @@ The project brings together twelve specialized workflows, from simple format con
 | 📂 **Subtitle Extractor** | Inspect, extract, add, remove, or edit embedded subtitle tracks in supported containers. Work with multiple videos, track languages, and flags, without re-encoding video or audio during supported remux operations. |
 | 🔍 **Image Subtitles to Text** | Turn bitmap subtitles such as PGS and VobSub into editable text using local OCR, review uncertain recognition results, correct text, and retain the original timing of exported cues. |
 | 🎨 **Add Subtitles to Video** | Style captions, preview their appearance, and render them permanently into video. Longer, direct-to-disk exports are an experimental extension for compatible desktop browsers and media formats. |
-| 🎧 **Extract & Convert Audio** | Extract audio from video, select audio tracks, convert supported audio formats, trim and join clips, and adjust volume, tempo, or pitch. |
+| 🎧 **Extract & Convert Audio** | Extract audio from video, select audio tracks, convert supported audio formats, trim and join clips, and adjust volume, tempo, or pitch. AI-assisted voice and music separation extends the audio workflow. A proposed Bleep Censor feature would let users review and mask unwanted words without leaving the workspace. |
 
 ### 🌐 Language & on-device AI
 
 | Tool | What it's designed to do |
 | :--- | :--- |
-| 🎙️ **Automatic Subtitle Generator** *(under validation)* | Turn speech in audio or video into timestamped subtitles using local speech recognition, without sending recordings to a remote transcription service. |
+| 🎙️ **Automatic Subtitle Generator** *(under validation)* | Turn speech in audio or video into timestamped subtitles using local speech recognition, without sending recordings to a remote transcription service. Multilingual recognition is part of the ongoing validation work; speaker diarization and per-cue language labels are being developed to make conversations easier to review. |
 | 🌍 **Subtitle Translator** *(planned)* | Translate dialogue while retaining cue timing and supported subtitle formatting, with local translation as the intended processing model. |
-| 🗣️ **Text to Speech & Voiceover** *(planned)* | Generate speech from text or subtitles on the device, with timing-aware voiceover and dubbing as development goals. |
+| 🗣️ **Text to Speech & Voiceover** *(planned)* | Generate speech from text or subtitles on the device, with timing-aware voiceover and dubbing as development goals. Planned character-based voice assignment would allow different speakers to use different synthetic voices while retaining subtitle timing. |
 
 > [!NOTE]
-> The toolbox describes the project's product scope, including features in development, beta workflows, and planned tools. Not every capability is available publicly yet. Visit [subtoolsaio.com](https://subtoolsaio.com/) for the current selection of tools, supported formats, and practical limits.
+> The toolbox describes the project's product scope, including features in development, beta workflows, and planned tools. Not every capability is available publicly yet. Planned and experimental features are not promises of current availability. Visit [subtoolsaio.com](https://subtoolsaio.com/) for the current selection of tools, supported formats, and practical limits.
 
 ## What we care about
 
@@ -105,13 +105,19 @@ The technical approach is to use task-specific engines and load them on demand, 
 
 Open-source components are chosen for their technical suitability and licensing terms. Existing, well-tested implementations are preferred over reinventing parsers, renderers, or media engines without good reason. Runtime assets are versioned, with integrity checks for the components that use the shared runtime loader.
 
+A separate speaker diarization prototype combines Sherpa-ONNX, Pyannote segmentation, and CAM++ speaker embeddings. It has undergone initial browser inference tests, but long-form speaker consistency, model licensing verification, and production integration remain open. The design uses on-demand model loading, chunked static assets, integrity checks, and a dedicated worker rather than replacing the existing speech recognition engine.
+
 The goal isn't the longest list of supported formats or the biggest AI model. It's an output you can actually use.
 
 ## An evolving toolbox
 
 Development is guided by real problems: subtitles that gradually fall out of sync, image-based tracks that need to become editable text, video collections with filenames that refuse to agree, and media tasks that are inconvenient on ordinary hardware.
 
-New work includes safer, more intelligent subtitle matching and batch renaming, broader media compatibility, and on-device language and speech workflows. Features move from research and implementation to public availability only after the relevant engine, output quality, browser behavior, data safety, and licensing checks are satisfied.
+New work includes safer subtitle matching and batch renaming, broader media compatibility, and on-device language and speech workflows.
+
+One direction is to make subtitles more useful than a sequence of timed text. Speaker labels and language metadata could travel from transcription to editing, format conversion, and eventually character-based dubbing. A character should remain recognizable even when the conversation switches languages, and users should be able to correct an uncertain assignment without rewriting the dialogue.
+
+Other research directions include recognizing subtitles burned into video frames, reviewing and censoring unwanted words in recordings, and handling longer media with bounded memory. These are extensions of existing workflows, not reasons to create another collection of nearly identical tools. Features move from research and implementation to public availability only after the relevant engine, output quality, browser behavior, data safety, and licensing checks are satisfied.
 
 ## About this repository
 
